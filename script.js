@@ -24,3 +24,23 @@ function crearTabla(){
 
     resultado.innerHTML = tabla;
 }
+
+    window.addEventListener("load", function(){
+    const loader = document.getElementById("loader");
+    const progress = document.getElementById("loaderProgress");
+
+    let width = 0;
+
+    const interval = setInterval(function(){
+        width += 5;
+        progress.style.width = width + "%";
+
+        if(width >= 100){
+            clearInterval(interval);
+
+            setTimeout(function(){
+                loader.classList.add("hidden");
+            }, 400);
+        }
+    }, 80);
+});

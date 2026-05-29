@@ -8,7 +8,18 @@
 </head>
 
 <body id="inicio">
+<body id="inicio">  </body>
+   <div class="loader" id="loader">
+    <div class="loader-inner">
+        <div class="loader-logo">FERRE<span>NAN</span></div>
 
+        <div class="loader-bar">
+            <div class="loader-progress" id="loaderProgress"></div>
+        </div>
+
+        <p class="loader-text">Cargando...</p>
+    </div>
+</div>
     <header>
         <nav class="navbar">
             <a href="#inicio" class="marca">Ferrenan</a>
@@ -19,8 +30,9 @@
                 <li><a href="#inventario">Inventario</a></li>
                 <li><a href="#ubicacion">Ubicación</a></li>
                 <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#cotizacion">Cotización</a></li>
                 <li><a href="#contacto">Contacto</a></li>
-            </ul>
+</ul>
         </nav>
     </header>
 
@@ -353,7 +365,45 @@
             </div>
         </div>
     </section>
+<section class="seccion cotizacion" id="cotizacion">
 
+    <h2>Solicitar Cotización</h2>
+
+    <p>
+        Completa el formulario y guarda tu solicitud en la base de datos.
+    </p>
+
+    <form id="formCotizacion" class="formulario-cotizacion">
+
+        <input 
+            type="text" 
+            id="nombre" 
+            placeholder="Nombre completo"
+            required
+        >
+
+        <input 
+            type="email" 
+            id="correo" 
+            placeholder="Correo electrónico"
+            required
+        >
+
+        <textarea 
+            id="producto"
+            placeholder="¿Qué deseas adquirir?"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Enviar Cotización
+        </button>
+
+    </form>
+
+    <p id="mensaje"></p>
+
+</section>
     <section class="seccion contacto" id="contacto">
         <h2>Contacto</h2>
         <p>Comunícate para cotizaciones, pedidos y disponibilidad de materiales.</p>
@@ -375,35 +425,7 @@
         <p>© 2026 Ferrenan. Todos los derechos reservados.</p>
         <p>Créditos a Ferrenan</p>
     </footer>
-
-    <script>
-        function crearTabla(){
-            const filas = document.getElementById("filas").value;
-            const columnas = document.getElementById("columnas").value;
-            const resultado = document.getElementById("resultado-tabla");
-
-            if(filas <= 0 || columnas <= 0){
-                resultado.innerHTML = "<p>Ingresa una cantidad válida de filas y columnas.</p>";
-                return;
-            }
-
-            let tabla = "<table>";
-
-            for(let i = 1; i <= filas; i++){
-                tabla += "<tr>";
-
-                for(let j = 1; j <= columnas; j++){
-                    tabla += `<td>Fila ${i}, Col ${j}</td>`;
-                }
-
-                tabla += "</tr>";
-            }
-
-            tabla += "</table>";
-
-            resultado.innerHTML = tabla;
-        }
-    </script>
-
+        <script src="script.js"></script>
+        <script src="app.js"></script>
 </body>
 </html>
