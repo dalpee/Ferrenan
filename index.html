@@ -8,45 +8,94 @@
 </head>
 
 <body id="inicio">
-<body id="inicio">  </body>
-   <div class="loader" id="loader">
-    <div class="loader-inner">
-        <div class="loader-logo">FERRE<span>NAN</span></div>
+        <div class="loader" id="loader">
+            <div class="loader-inner">
+                <img src="img/LogoFerrenan.png" alt="Logo Ferrenan" class="loader-logo-img">
 
-        <div class="loader-bar">
-            <div class="loader-progress" id="loaderProgress"></div>
+                <div class="loader-bar">
+                    <div class="loader-progress" id="loaderProgress"></div>
+                </div>
+
+                <p class="loader-text">Cargando...</p>
+            </div>
         </div>
-
-        <p class="loader-text">Cargando...</p>
     </div>
-</div>
     <header>
-        <nav class="navbar">
-            <a href="#inicio" class="marca">Ferrenan</a>
+    <nav class="navbar">
+        <a href="#inicio" class="marca marca-logo">
+            <img src="img/LogoFerrenan.png" alt="Logo Ferrenan">
+        </a>
 
-            <ul class="menu">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#productos">Productos</a></li>
-                <li><a href="#inventario">Inventario</a></li>
-                <li><a href="#ubicacion">Ubicación</a></li>
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#cotizacion">Cotización</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-</ul>
-        </nav>
+        <ul class="menu">
+            <li><a href="#inicio">Inicio</a></li>
+
+            <li class="menu-dropdown">
+                <a href="#productos">Productos</a>
+
+                <ul class="submenu-productos">
+                    <li><a href="#herramientas-manuales">Herramientas Manuales</a></li>
+                    <li><a href="#herramientas-electricas">Herramientas Eléctricas</a></li>
+                    <li><a href="#tornilleria">Tornillería y Fijaciones</a></li>
+                    <li><a href="#materiales">Materiales de Construcción</a></li>
+                    <li><a href="#plomeria">Plomería y PVC</a></li>
+                    <li><a href="#electricidad">Electricidad e Iluminación</a></li>
+                    <li><a href="#pintura">Pintura y Acabados</a></li>
+                    <li><a href="#seguridad">Seguridad Industrial</a></li>
+                </ul>
+            </li>
+
+            <li><a href="#inventario">Inventario</a></li>
+
+            <li class="menu-dropdown">
+                <a href="#ubicacion">Ubicación</a>
+
+                <ul class="submenu-productos">
+                    <li><a href="#vehiculo">En vehículo particular</a></li>
+                    <li><a href="#transporte-publico">En transporte público</a></li>
+                </ul>
+            </li>
+            <li class="menu-dropdown">
+                <a href="#servicios">Servicios</a>
+
+                <ul class="submenu-productos">
+                    <li><a href="#corte-precision">Corte de precisión</a></li>
+                    <li><a href="#doblado-industrial">Doblado industrial</a></li>
+                    <li><a href="#ferreteria-suministro">Ferretería y suministro</a></li>
+                </ul>
+            </li>
+            <li><a href="#cotizacion">Cotización</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
     </header>
 
-    <section class="hero">
-        <div class="hero-contenido">
-            <div class="hero-texto">
-                <h1>Ferrenan</h1>
-                <p>Ferretería, cortadora y dobladora para construcción, obra y hogar.</p>
-                <a href="#productos" class="btn-principal">Ver productos</a>
+    <section class="banner-ferreteria" id="banner">
+        <div class="banner-track" id="bannerTrack">
+            <div class="banner-slide">
+                <img src="img/imgbanner1.jpg" alt="Banner Ferrenan 1">
             </div>
 
-            <a href="#productos" class="hero-imagen-link">
-                <img src="img/FotoFerrenan.jpeg" alt="Foto principal de Ferrenan" class="hero-imagen">
-            </a>
+            <div class="banner-slide">
+                <img src="img/imgbanner2.jpg" alt="Banner Ferrenan 2">
+            </div>
+
+            <div class="banner-slide">
+                <img src="img/imgbanner3.jpg" alt="Banner Ferrenan 3">
+            </div>
+
+            <div class="banner-slide">
+                <img src="img/imgbanner4.jpg" alt="Banner Ferrenan 4">
+            </div>
+        </div>
+
+        <button class="banner-btn banner-prev" onclick="moverBanner(-1)">‹</button>
+        <button class="banner-btn banner-next" onclick="moverBanner(1)">›</button>
+
+        <div class="banner-dots">
+            <button onclick="irBanner(0)" class="dot active"></button>
+            <button onclick="irBanner(1)" class="dot"></button>
+            <button onclick="irBanner(2)" class="dot"></button>
+            <button onclick="irBanner(3)" class="dot"></button>
         </div>
     </section>
 
@@ -56,7 +105,7 @@
 
         <div class="productos-grid">
 
-            <details class="categoria">
+            <details class="categoria" id="herramientas-manuales">
                 <summary>Herramientas Manuales</summary>
                 <p>Herramientas básicas para construcción, reparación y mantenimiento.</p>
                 <ul class="lista-productos">
@@ -73,7 +122,7 @@
                 </ul>
             </details>
 
-            <details class="categoria">
+            <details class="categoria" id="herramientas-electricas">
                 <summary>Herramientas Eléctricas</summary>
                 <p>Equipos eléctricos para trabajos rápidos y de mayor potencia.</p>
                 <ul class="lista-productos">
@@ -88,7 +137,7 @@
                 </ul>
             </details>
 
-            <details class="categoria">
+            <details class="categoria" id="tornilleria">
                 <summary>Tornillería y Fijaciones</summary>
                 <p>Elementos para unir, asegurar, instalar y reforzar diferentes materiales.</p>
                 <ul class="lista-productos">
@@ -103,7 +152,7 @@
                 </ul>
             </details>
 
-            <details class="categoria">
+            <details class="categoria" id="materiales">
                 <summary>Materiales de Construcción</summary>
                 <p>Materiales para obra, remodelación y acabados estructurales.</p>
                 <ul class="lista-productos">
@@ -118,7 +167,7 @@
                 </ul>
             </details>
 
-            <details class="categoria">
+            <details class="categoria" id="plomeria">
                 <summary>Plomería y PVC</summary>
                 <p>Productos para instalaciones hidráulicas y sanitarias.</p>
                 <ul class="lista-productos">
@@ -133,7 +182,7 @@
                 </ul>
             </details>
 
-            <details class="categoria">
+            <details class="categoria" id="electricidad">
                 <summary>Electricidad e Iluminación</summary>
                 <p>Soluciones para conexiones, iluminación y protección eléctrica.</p>
                 <ul class="lista-productos">
@@ -148,7 +197,7 @@
                 </ul>
             </details>
 
-            <details class="categoria">
+            <details class="categoria" id="pintura">
                 <summary>Pintura y Acabados</summary>
                 <p>Productos para pintar, proteger, sellar y mejorar superficies.</p>
                 <ul class="lista-productos">
@@ -163,7 +212,7 @@
                 </ul>
             </details>
 
-            <details class="categoria">
+            <details class="categoria" id="seguridad">
                 <summary>Seguridad Industrial</summary>
                 <p>Elementos de protección personal para obra y trabajo pesado.</p>
                 <ul class="lista-productos">
@@ -228,9 +277,8 @@
 
         <div class="como-llegar">
             <h3>Cómo llegar</h3>
-
             <div class="opciones-llegada">
-                <div class="opcion-llegada">
+                <div class="opcion-llegada" id="vehiculo">
                     <div class="icono-llegada carro">🚗</div>
                     <div>
                         <h4>En vehículo particular</h4>
@@ -238,7 +286,7 @@
                     </div>
                 </div>
 
-                <div class="opcion-llegada">
+                <div class="opcion-llegada" id="transporte-publico">
                     <div class="icono-llegada bus">🚌</div>
                     <div>
                         <h4>En transporte público</h4>
@@ -257,7 +305,6 @@
             </iframe>
         </div>
     </section>
-
     <section class="seccion soluciones" id="servicios">
         <h2>Servicios Especializados</h2>
         <p>Soluciones para obra, construcción, ferretería y trabajos industriales a la medida.</p>
@@ -284,25 +331,24 @@
             </aside>
 
             <div class="contenido-central">
-
                 <h3>Soluciones Industriales Ferrenan</h3>
 
                 <ol class="lista-servicios">
-                    <li>Corte de precisión
+                    <li id="corte-precision">Corte de precisión
                         <ul>
                             <li>Ajustamos láminas, varillas y perfiles a la medida exacta de tu proyecto.</li>
                             <li>Reducimos desperdicio de material y mejoramos el rendimiento en obra.</li>
                         </ul>
                     </li>
 
-                    <li>Doblado industrial
+                    <li id="doblado-industrial">Doblado industrial
                         <ul>
                             <li>Modelamos acero y piezas metálicas según planos o necesidades estructurales.</li>
                             <li>Ideal para contratistas, maestros de obra y empresas de construcción.</li>
                         </ul>
                     </li>
 
-                    <li>Ferretería y suministro
+                    <li id="ferreteria-suministro">Ferretería y suministro
                         <ul>
                             <li>Contamos con herramientas, tornillería, materiales y accesorios para obra.</li>
                             <li>Atención rápida para compras, cotizaciones y pedidos especiales.</li>
@@ -365,45 +411,27 @@
             </div>
         </div>
     </section>
-<section class="seccion cotizacion" id="cotizacion">
 
-    <h2>Solicitar Cotización</h2>
+    <section class="seccion cotizacion" id="cotizacion">
+        <h2>Solicitar Cotización</h2>
 
-    <p>
-        Completa el formulario y guarda tu solicitud en la base de datos.
-    </p>
+        <p>
+            Cuéntanos qué necesitas y te ayudamos con materiales, medidas o servicios para tu proyecto.
+        </p>
 
-    <form id="formCotizacion" class="formulario-cotizacion">
+        <form id="formCotizacion" class="formulario-cotizacion">
+            <input type="text" id="nombre" placeholder="Nombre completo" required>
+            <input type="email" id="correo" placeholder="Correo electrónico" required>
+            <textarea id="producto" placeholder="¿Qué deseas adquirir?" required></textarea>
 
-        <input 
-            type="text" 
-            id="nombre" 
-            placeholder="Nombre completo"
-            required
-        >
+            <button type="submit">
+                Solicitar cotización
+            </button>
+        </form>
 
-        <input 
-            type="email" 
-            id="correo" 
-            placeholder="Correo electrónico"
-            required
-        >
+        <p id="mensaje"></p>
+    </section>
 
-        <textarea 
-            id="producto"
-            placeholder="¿Qué deseas adquirir?"
-            required
-        ></textarea>
-
-        <button type="submit">
-            Enviar Cotización
-        </button>
-
-    </form>
-
-    <p id="mensaje"></p>
-
-</section>
     <section class="seccion contacto" id="contacto">
         <h2>Contacto</h2>
         <p>Comunícate para cotizaciones, pedidos y disponibilidad de materiales.</p>
@@ -425,7 +453,9 @@
         <p>© 2026 Ferrenan. Todos los derechos reservados.</p>
         <p>Créditos a Ferrenan</p>
     </footer>
-        <script src="script.js"></script>
-        <script src="app.js"></script>
+
+    <script src="script.js"></script>
+    <script type="module" src="app.js"></script>
+
 </body>
 </html>

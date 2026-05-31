@@ -44,3 +44,72 @@ function crearTabla(){
         }
     }, 80);
 });
+
+let bannerActual = 0;
+const totalBanners = 4;
+
+function mostrarBanner(){
+    const track = document.getElementById("bannerTrack");
+    const dots = document.querySelectorAll(".dot");
+
+    if(!track){
+        return;
+    }
+
+    track.style.transform = `translateX(-${bannerActual * 100}%)`;
+
+    dots.forEach(function(dot){
+        dot.classList.remove("active");
+    });
+
+    if(dots[bannerActual]){
+        dots[bannerActual].classList.add("active");
+    }
+}
+
+function moverBanner(direccion){
+    bannerActual += direccion;
+
+    if(bannerActual >= totalBanners){
+        bannerActual = 0;
+    }
+
+    if(bannerActual < 0){
+        bannerActual = totalBanners - 1;
+    }
+
+    mostrarBanner();
+}
+
+function irBanner(numero){
+    bannerActual = numero;
+    mostrarBanner();
+}
+
+setInterval(function(){
+    moverBanner(1);
+}, 4000);
+
+document.querySelectorAll(".submenu-productos a").forEach(function(enlace){
+    enlace.addEventListener("click", function(e){
+        e.preventDefault();
+
+        const idCategoria = this.getAttribute("href");
+        const categoria = document.querySelector(idCategoria);
+
+        if(!categoria){
+            return;
+        }
+
+        document.querySelectorAll(".categoria").forEach(function(item){
+            item.removeAttribute("open");
+        });
+
+        categoria.setAttribute("open", "");
+
+        categoria.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    });
+});
